@@ -1,11 +1,11 @@
 /* 색은 찬성(군청)과 반대(자홍)에만 쓴다. 나머지 화면은 먹색 한 가지로 통일한다. */
 :root {
-  --ink: #1b2430;
-  --muted: #56626e;
-  --line: #d3d9df;
-  --bg: #eef1f4;
+  --ink: #121c28;
+  --muted: #53606c;
+  --line: #cfd6dd;
+  --bg: #f1f3f5;
   --card: #ffffff;
-  --accent: #1b2430;
+  --accent: #121c28;
   --pro: #2a58b0;
   --con: #b3295f;
   --pro-tint: #e7eefa;
@@ -16,14 +16,16 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   font-size: 20px; line-height: 1.6;
+  /* 한글이 낱말 중간에서 끊기지 않게 한다. 긴 낱말만 어쩔 수 없이 끊는다. */
+  word-break: keep-all; overflow-wrap: break-word;
 }
 header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 32px; background: var(--ink); color: #fff;
+  padding: 12px 32px; background: #fff; color: var(--ink); border-bottom: 4px solid var(--ink);
 }
-h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
-header button { font: inherit; font-size: 16px; padding: 4px 14px; border-radius: 6px; border: 1px solid #8a96a3; background: transparent; color: #fff; cursor: pointer; }
-header button:hover { background: #2c3846; }
+h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+header button { font: inherit; font-size: 16px; font-weight: 600; padding: 5px 16px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+header button:hover { background: var(--ink); color: #fff; }
 main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin-bottom: 14px; }
 label { display: block; }
@@ -33,7 +35,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 /* 논제: 카드 없이 큰 제목으로. 화면에서 가장 먼저 읽히는 글이다. */
 .topiccard { background: transparent; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: 4px 0 8px; margin-bottom: 18px; }
 .topiccard label { font-size: 15px; color: var(--muted); }
-#topic { font-size: 38px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; border: 0; border-radius: 0; background: transparent; padding: 2px 0; margin-top: 0; }
+#topic { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; border: 0; border-radius: 0; background: transparent; padding: 2px 0; margin-top: 0; }
 #topic::placeholder { color: #a7b0b9; font-weight: 700; }
 .row { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; }
 .grow { flex: 1; min-width: 200px; }
@@ -50,7 +52,7 @@ button.primary:hover { background: #2c3846; }
 .col { border: 0; border-top: 8px solid var(--line); border-radius: 0 0 8px 8px; padding: 12px 16px 16px; min-height: 260px; background: var(--card); }
 .col.pro { border-top-color: var(--pro); background: var(--pro-tint); }
 .col.con { border-top-color: var(--con); background: var(--con-tint); }
-.col h2 { margin: 0 0 10px; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.col h2 { margin: 0 0 12px; font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
 .col.pro h2 { color: var(--pro); }
 .col.con h2 { color: var(--con); }
 .col h2 span { font-weight: 600; font-size: 24px; margin-left: 8px; }
@@ -59,7 +61,7 @@ button.primary:hover { background: #2c3846; }
 .col.pro .item { border-left-color: var(--pro); }
 .col.con .item { border-left-color: var(--con); }
 .item .mark { font-size: 15px; color: var(--muted); display: block; }
-.item .reason { font-size: 22px; line-height: 1.45; }
+.item .reason { font-size: 23px; line-height: 1.5; }
 .item button { flex: none; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid #9aa5b0; border-radius: 6px; padding: 0 8px; cursor: pointer; }
 .empty { color: var(--muted); font-size: 17px; }
 .head-btns { display: flex; gap: 8px; }
@@ -76,10 +78,13 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .opt input { width: 18px; height: 18px; }
 /* 단계 표시줄은 한 줄에 두고, 이전·다음 단추는 그 아래 따로 놓는다. 좁은 화면에서만 단계 줄이 나뉜다. */
 .stagecard .stage-top, .stagecard .opt { justify-content: center; text-align: center; }
-.stage-bar { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: center; margin: 8px 0; min-width: 0; }
-.stage { flex: 1 1 auto; white-space: nowrap; text-align: center; font: inherit; font-size: 14px; padding: 6px 6px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
-.stage.done { background: #e9edf2; border-color: var(--accent); color: var(--accent); }
-.stage.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.stage-bar { display: flex; gap: 0; flex-wrap: nowrap; justify-content: stretch; margin: 10px 0 8px; min-width: 0; }
+.stage { flex: 1 1 auto; white-space: nowrap; text-align: center; font: inherit; font-size: 14px; padding: 9px 6px; margin-left: -1px; border-radius: 0; border: 1px solid #9aa5b0; background: #fff; color: var(--muted); cursor: pointer; }
+.stage:first-child { margin-left: 0; border-radius: 8px 0 0 8px; }
+.stage:last-child { border-radius: 0 8px 8px 0; }
+.stage:hover { background: #e9edf2; }
+.stage.done { background: #dde3e9; border-color: #9aa5b0; color: var(--ink); }
+.stage.on { position: relative; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 /* 이전·다음: 단계 단추(먹색 네모)와 구별되도록 청록색 알약 모양으로 만든다. */
 .stage-nav { display: flex; gap: 8px; justify-content: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .stage-nav button { font: inherit; font-size: 16px; font-weight: 700; min-width: 84px; padding: 4px 16px; white-space: nowrap; border-radius: 999px; border: 2px solid #0f766e; background: #fff; color: #0f766e; cursor: pointer; }
@@ -107,6 +112,19 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .turn-row .turn-pro.on { background: var(--pro); color: #fff; }
 .turn-row .turn-con.on { background: var(--con); color: #fff; }
 .turn-row .opt { margin: 0 0 0 10px; font-size: 16px; }
+/* 타이머 패널: 왼쪽 큰 시간, 오른쪽 조작. 발언 팀을 고르면 왼쪽 띠가 그 팀 색이 된다. */
+#panel-timer { display: grid; grid-template-columns: minmax(280px, auto) 1fr; column-gap: 36px; align-items: center; border-left: 12px solid var(--line); }
+#panel-timer[hidden] { display: none; }
+#panel-timer:has(.turn-pro.on) { border-left-color: var(--pro); }
+#panel-timer:has(.turn-con.on) { border-left-color: var(--con); }
+#panel-timer .panel-title, #panel-timer > .small { grid-column: 1 / -1; }
+#panel-timer .timer-display { grid-column: 1; grid-row: 2 / span 4; font-size: 112px; margin: 0; }
+#panel-timer .turn-row, #panel-timer .timer-custom, #panel-timer #timer-msg, #panel-timer .timer-btns { grid-column: 2; justify-content: flex-start; text-align: left; }
+#panel-timer .timer-btns button { font-size: 22px; padding: 8px 28px; }
+@media (max-width: 800px) {
+  #panel-timer { grid-template-columns: 1fr; }
+  #panel-timer .timer-display, #panel-timer .turn-row, #panel-timer .timer-custom, #panel-timer #timer-msg, #panel-timer .timer-btns { grid-column: 1; grid-row: auto; justify-content: center; text-align: center; }
+}
 .col.speaking { box-shadow: 0 0 0 4px var(--ink); }
 .col.waiting { opacity: .55; }
 .timer-display.end { color: #fff; background: var(--con); border-radius: 12px; }
@@ -115,9 +133,11 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .timer-btns button.primary { background: var(--accent); color: #fff; }
 .item.now { box-shadow: 0 0 0 2px var(--ink); font-size: 1.1em; }
 .item.dim { opacity: .45; }
-.item.used { background: #fdf1c9; }
+.item.used { background: #fff; border-left-width: 10px; }
 .item.used .reason { text-decoration: none; }
 .usedtag { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14px; }
+.col.pro .item .usedtag { background: var(--pro); }
+.col.con .item .usedtag { background: var(--con); }
 .ov-line .usedtag, .ov-line small.usedtag { font-size: 12px; margin-right: 4px; color: #fff; }
 .item .usebtn { font: inherit; font-size: 16px; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; flex: none; }
 #panel-note input { width: 100%; font: inherit; padding: 8px 10px; box-sizing: border-box; }
